@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Administração - KingTV</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Admin - KingTV</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Voltar ao Site</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Adicionar Conteúdo</h2>
+        <form id="form-adicionar-conteudo">
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" name="titulo" required>
+
+            <label for="categoria">Categoria:</label>
+            <select id="categoria" name="categoria">
+                <option value="filmes">Filmes</option>
+                <option value="series">Séries</option>
+                <option value="tv-ao-vivo">TV ao Vivo</option>
+            </select>
+
+            <label for="imagem">Imagem (URL):</label>
+            <input type="url" id="imagem" name="imagem" required>
+
+            <label for="link">Link do Conteúdo:</label>
+            <input type="url" id="link" name="link" required>
+
+            <button type="submit">Adicionar</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2025 KingTV</p>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
