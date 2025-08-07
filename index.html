@@ -5,41 +5,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KingTV - Filmes e Séries</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <header>
         <div class="logo">
-            <h1>KingTV</h1>
+            <h1><i class="fas fa-crown"></i> KingTV</h1>
         </div>
         <nav>
             <ul>
-                <li><a href="#filmes">Filmes</a></li>
-                <li><a href="#series">Séries</a></li>
-                <li><a href="#tv-ao-vivo">TV ao Vivo</a></li>
+                <li><a href="#inicio" class="nav-link active">Início</a></li>
+                <li><a href="#filmes" class="nav-link">Filmes</a></li>
+                <li><a href="#series" class="nav-link">Séries</a></li>
+                <li><a href="#generos" class="nav-link">Gêneros</a></li>
+                <li><a href="admin.html" class="nav-link admin-link">Admin</a></li>
             </ul>
         </nav>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Buscar filmes e séries...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
     </header>
+
     <main>
-        <section id="filmes">
-            <h2>Filmes</h2>
-            <div class="categoria" id="categoria-filmes"></div>
+        <!-- Loading indicator -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Carregando...</p>
+        </div>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h2>Bem-vindo ao KingTV</h2>
+                <p>Descubra os melhores filmes e séries do momento</p>
+            </div>
         </section>
 
-        <section id="series">
-            <h2>Séries</h2>
-            <div class="categoria" id="categoria-series"></div>
+        <!-- Navigation Tabs -->
+        <div class="content-tabs">
+            <button class="tab-btn active" data-tab="inicio">Início</button>
+            <button class="tab-btn" data-tab="filmes">Filmes</button>
+            <button class="tab-btn" data-tab="series">Séries</button>
+            <button class="tab-btn" data-tab="generos">Gêneros</button>
+        </div>
+
+        <!-- Search Results -->
+        <section id="search-results" class="content-section" style="display: none;">
+            <h2>Resultados da Pesquisa</h2>
+            <div id="search-container" class="media-grid"></div>
         </section>
 
-        <section id="tv-ao-vivo">
-            <h2>TV ao Vivo</h2>
-            <div class="categoria" id="categoria-tv-ao-vivo"></div>
+        <!-- Início Tab -->
+        <div id="inicio" class="tab-content active">
+            <section class="trending-section">
+                <h2><i class="fas fa-fire"></i> Em Alta Hoje</h2>
+                <div id="trending-container" class="media-grid"></div>
+            </section>
+
+            <section class="popular-movies-section">
+                <h2><i class="fas fa-film"></i> Filmes Populares</h2>
+                <div id="popular-movies-container" class="media-grid"></div>
+            </section>
+
+            <section class="popular-series-section">
+                <h2><i class="fas fa-tv"></i> Séries Populares</h2>
+                <div id="popular-series-container" class="media-grid"></div>
+            </section>
+        </div>
+
+        <!-- Filmes Tab -->
+        <div id="filmes" class="tab-content">
+            <div class="filter-bar">
+                <select id="movie-filter">
+                    <option value="popular">Populares</option>
+                    <option value="top_rated">Mais Bem Avaliados</option>
+                    <option value="now_playing">Em Cartaz</option>
+                    <option value="upcoming">Em Breve</option>
+                </select>
+            </div>
+            <div id="movies-container" class="media-grid"></div>
+            <button id="load-more-movies" class="load-more-btn">Carregar Mais</button>
+        </div>
+
+        <!-- Séries Tab -->
+        <div id="series" class="tab-content">
+            <div class="filter-bar">
+                <select id="series-filter">
+                    <option value="popular">Populares</option>
+                    <option value="top_rated">Mais Bem Avaliadas</option>
+                    <option value="airing_today">No Ar Hoje</option>
+                    <option value="on_the_air">Em Exibição</option>
+                </select>
+            </div>
+            <div id="series-container" class="media-grid"></div>
+            <button id="load-more-series" class="load-more-btn">Carregar Mais</button>
+        </div>
+
+        <!-- Gêneros Tab -->
+        <div id="generos" class="tab-content">
+            <div class="genre-tabs">
+                <button class="genre-tab-btn active" data-type="movie">Filmes</button>
+                <button class="genre-tab-btn" data-type="tv">Séries</button>
+            </div>
+            <div id="genres-list" class="genres-grid"></div>
+            <div id="genre-content" class="media-grid"></div>
+        </div>
+
+        <!-- Local Content Section -->
+        <section id="local-content" class="content-section">
+            <h2><i class="fas fa-plus"></i> Conteúdo Adicionado Localmente</h2>
+            <div id="categoria-filmes" class="categoria"></div>
+            <div id="categoria-series" class="categoria"></div>
+            <div id="categoria-tv-ao-vivo" class="categoria"></div>
         </section>
     </main>
 
+    <!-- Modal for movie/series details -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
     <footer>
-        <p>© 2025 KingTV</p>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>KingTV</h3>
+                <p>Sua plataforma favorita para filmes e séries</p>
+            </div>
+            <div class="footer-section">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#filmes">Filmes</a></li>
+                    <li><a href="#series">Séries</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Sobre</h3>
+                <p>Dados fornecidos pela TMDb API</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 KingTV. Todos os direitos reservados.</p>
+        </div>
     </footer>
 
+    <!-- Scripts -->
+    <script src="api-config.js"></script>
     <script src="script.js"></script>
+    <div id="EmbedderIframe"></div>
 </body>
 </html>
